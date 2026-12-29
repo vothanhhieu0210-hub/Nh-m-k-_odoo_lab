@@ -9,6 +9,9 @@
     'data': [
         'security/security.xml',
     ],
+    'demo': [
+        'demo/demo_data.xml',
+    ],
     'installable': True,
     'application': False,
 }
