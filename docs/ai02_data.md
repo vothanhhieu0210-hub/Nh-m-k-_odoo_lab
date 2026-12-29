@@ -30,7 +30,7 @@ Nguồn 1 là nguồn duy nhất đạt yêu cầu "người duyệt".
 chia 5 người ≈ **5 giờ/người**. Nếu nhóm không làm được, cần hỏi thầy có chấp nhận dữ liệu sinh
 bằng script đã được người duyệt lại (nguồn 3 + duyệt tay) hay không. **(cần đối chiếu 13.2)**
 
-**Ca khó bắt buộc:** ít nhất 20% số cặp là ca thiếu hoặc mâu thuẫn thông tin (từ 100/500 cặp). Đề xuất giữ tỉ lệ này trong tập test (từ 20/100 cặp).
+**Ca khó bắt buộc:** ít nhất 20% số cặp là ca thiếu hoặc mâu thuẫn thông tin (từ 20/100 cặp). Đề xuất giữ tỉ lệ này trong tập test (từ 20/100 cặp).
 
 ## 3. Nội dung cấm đưa cho khách
 
