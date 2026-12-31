@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- KAN-32: dữ liệu giả dùng chung. Không đổi XML ID đã có. Không khai báo mật khẩu. -->
+
+    <!-- Công ty A là công ty có sẵn (base.main_company) -->
+    <record id="demo_company_b" model="res.company">
+        <field name="name">Công ty Demo B</field>
+    </record>
+    <record id="base.user_admin" model="res.users">
+        <field name="company_ids" eval="[Command.link(ref('demo_company_b'))]"/>
+    </record>
+
+    <!-- User + hồ sơ nhân viên -->
+    <record id="demo_user_emp_a1" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Nhân viên A1</field>
+        <field name="login">demo_emp_a1</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('hr_timesheet.group_hr_timesheet_user')])]"/>
+    </record>
+    <record id="demo_employee_emp_a1" model="hr.employee">
+        <field name="name">Nhân viên A1</field>
+        <field name="user_id" ref="demo_user_emp_a1"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_user_emp_a2" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Nhân viên A2</field>
+        <field name="login">demo_emp_a2</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('hr_timesheet.group_hr_timesheet_user')])]"/>
+    </record>
+    <record id="demo_employee_emp_a2" model="hr.employee">
+        <field name="name">Nhân viên A2</field>
+        <field name="user_id" ref="demo_user_emp_a2"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_user_manager_a1" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Quản lý A1</field>
+        <field name="login">demo_manager_a1</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('group_project_approver')])]"/>
+    </record>
+    <record id="demo_employee_manager_a1" model="hr.employee">
+        <field name="name">Quản lý A1</field>
+        <field name="user_id" ref="demo_user_manager_a1"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_user_manager_a2" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Quản lý A2</field>
+        <field name="login">demo_manager_a2</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('group_project_approver')])]"/>
+    </record>
+    <record id="demo_employee_manager_a2" model="hr.employee">
+        <field name="name">Quản lý A2</field>
+        <field name="user_id" ref="demo_user_manager_a2"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_user_reporter_a" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Tổng hợp A</field>
+        <field name="login">demo_reporter_a</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('group_reporter')])]"/>
+    </record>
+    <record id="demo_employee_reporter_a" model="hr.employee">
+        <field name="name">Tổng hợp A</field>
+        <field name="user_id" ref="demo_user_reporter_a"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="demo_user_emp_b1" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Nhân viên B1</field>
+        <field name="login">demo_emp_b1</field>
+        <field name="company_id" ref="demo_company_b"/>
+        <field name="company_ids" eval="[Command.set([ref('demo_company_b')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('hr_timesheet.group_hr_timesheet_user')])]"/>
+    </record>
+    <record id="demo_employee_emp_b1" model="hr.employee">
+        <field name="name">Nhân viên B1</field>
+        <field name="user_id" ref="demo_user_emp_b1"/>
+        <field name="company_id" ref="demo_company_b"/>
+    </record>
+    <record id="demo_user_manager_b1" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">Quản lý B1</field>
+        <field name="login">demo_manager_b1</field>
+        <field name="company_id" ref="demo_company_b"/>
+        <field name="company_ids" eval="[Command.set([ref('demo_company_b')])]"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('group_project_approver')])]"/>
+    </record>
+    <record id="demo_employee_manager_b1" model="hr.employee">
+        <field name="name">Quản lý B1</field>
+        <field name="user_id" ref="demo_user_manager_b1"/>
+        <field name="company_id" ref="demo_company_b"/>
+    </record>
+
+    <!-- Dự án và task -->
+    <record id="demo_project_a1" model="project.project">
+        <field name="name">Demo: Website bán hàng</field>
+        <field name="user_id" ref="demo_user_manager_a1"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="allow_timesheets" eval="True"/>
+        <field name="privacy_visibility">employees</field>
+    </record>
+    <record id="demo_task_a1_1" model="project.task">
+        <field name="name">Phân tích yêu cầu</field>
+        <field name="project_id" ref="demo_project_a1"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_a1')])]"/>
+    </record>
+    <record id="demo_task_a1_2" model="project.task">
+        <field name="name">Lập trình và kiểm thử</field>
+        <field name="project_id" ref="demo_project_a1"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_a2')])]"/>
+    </record>
+    <record id="demo_project_a2" model="project.project">
+        <field name="name">Demo: Ứng dụng kho</field>
+        <field name="user_id" ref="demo_user_manager_a2"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="allow_timesheets" eval="True"/>
+        <field name="privacy_visibility">employees</field>
+    </record>
+    <record id="demo_task_a2_1" model="project.task">
+        <field name="name">Phân tích yêu cầu</field>
+        <field name="project_id" ref="demo_project_a2"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_a2')])]"/>
+    </record>
+    <record id="demo_task_a2_2" model="project.task">
+        <field name="name">Lập trình và kiểm thử</field>
+        <field name="project_id" ref="demo_project_a2"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_a1')])]"/>
+    </record>
+    <record id="demo_project_b1" model="project.project">
+        <field name="name">Demo: Triển khai công ty B</field>
+        <field name="user_id" ref="demo_user_manager_b1"/>
+        <field name="company_id" ref="demo_company_b"/>
+        <field name="allow_timesheets" eval="True"/>
+        <field name="privacy_visibility">employees</field>
+    </record>
+    <record id="demo_task_b1_1" model="project.task">
+        <field name="name">Phân tích yêu cầu</field>
+        <field name="project_id" ref="demo_project_b1"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_b1')])]"/>
+    </record>
+    <record id="demo_task_b1_2" model="project.task">
+        <field name="name">Lập trình và kiểm thử</field>
+        <field name="project_id" ref="demo_project_b1"/>
+        <field name="user_ids" eval="[Command.set([ref('demo_user_emp_b1')])]"/>
+    </record>
+</odoo>

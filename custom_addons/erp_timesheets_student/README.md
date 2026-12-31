@@ -33,3 +33,22 @@ vì các nhóm đó của Odoo có quyền rộng hơn. Nhân viên phải có h
 
 ## Chưa có
 Duyệt giờ, khóa kỳ, bộ đếm, điều chỉnh, bàn giao tính phí và hai phần AI.
+
+## Dữ liệu demo (KAN-32)
+Gồm công ty A (công ty có sẵn) và Công ty Demo B, 7 user `demo_*`, 3 dự án, 6 task.
+
+Nạp vào database demo **mới** (chạy trong thư mục có `compose.yaml`):
+
+```
+docker compose stop web
+docker compose run --rm web odoo -c /etc/odoo/odoo.conf -d group_k_demo -i erp_timesheets_student --with-demo --stop-after-init --no-http
+docker compose up -d web
+```
+
+User demo không có mật khẩu sẵn. Đặt mật khẩu (PowerShell):
+
+```
+$env:DEMO_PASSWORD = Read-Host "Mật khẩu demo"
+Get-Content scripts/set_demo_password.py | docker compose run --rm -T -e DEMO_PASSWORD web odoo shell -c /etc/odoo/odoo.conf -d group_k_demo --no-http
+Remove-Item Env:DEMO_PASSWORD
+```
