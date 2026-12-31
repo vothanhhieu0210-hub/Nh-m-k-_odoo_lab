@@ -1,4 +1,4 @@
-from odoo import feilds, models
+from odoo import fields, models
 
 
 class AccountAnalyticLine(models.Model):
