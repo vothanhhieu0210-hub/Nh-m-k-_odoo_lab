@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- KAN-28: hiển thị trường Billable -->
+
+    <!-- Danh sách giờ công (các list kế thừa primary cũng nhận) -->
+    <record id="view_timesheet_list_billable" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.billable</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="is_billable" optional="show" readonly="readonly_timesheet"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Form ghi giờ -->
+    <record id="view_timesheet_form_billable" model="ir.ui.view">
+        <field name="name">account.analytic.line.form.billable</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="is_billable" readonly="readonly_timesheet"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Bộ lọc -->
+    <record id="view_timesheet_search_billable" model="ir.ui.view">
+        <field name="name">account.analytic.line.search.billable</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='mine']" position="after">
+                <filter name="billable" string="Billable" domain="[('is_billable', '=', True)]"/>
+                <filter name="non_billable" string="Non-billable" domain="[('is_billable', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tab Timesheets trong form công việc -->
+    <record id="view_task_form_billable" model="ir.ui.view">
+        <field name="name">project.task.form.billable</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='timesheet_ids']/list/field[@name='unit_amount']" position="after">
+                <field name="is_billable" readonly="readonly_timesheet"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
