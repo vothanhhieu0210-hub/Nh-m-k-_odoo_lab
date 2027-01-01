@@ -40,4 +40,10 @@
         <field name="perm_create" eval="False"/>
         <field name="perm_unlink" eval="False"/>
     </record>
+    <record id="rule_timesheet_period_company" model="ir.rule">
+        <field name="name">Kỳ giờ công: theo công ty</field>
+        <field name="model_id" ref="model_erp_timesheet_period"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
 </odoo>

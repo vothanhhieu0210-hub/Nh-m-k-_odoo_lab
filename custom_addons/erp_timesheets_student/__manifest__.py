@@ -7,8 +7,10 @@
     'license': 'LGPL-3',
     'depends': ['base', 'hr_timesheet', 'project'],
     'data': [
-        'security/security.xml',
-    ],
+    'security/security.xml',
+    'security/ir.model.access.csv',
+    'views/period_views.xml',
+],
     'demo': [
         'demo/demo_data.xml',
     ],

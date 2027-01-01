@@ -1,0 +1,55 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Giao diện danh sách kỳ giờ công -->
+    <record id="view_erp_timesheet_period_list" model="ir.ui.view">
+        <field name="name">erp.timesheet.period.list</field>
+        <field name="model">erp.timesheet.period</field>
+        <field name="arch" type="xml">
+            <list string="Kỳ giờ công">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="company_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Giao diện biểu mẫu kỳ giờ công -->
+    <record id="view_erp_timesheet_period_form" model="ir.ui.view">
+        <field name="name">erp.timesheet.period.form</field>
+        <field name="model">erp.timesheet.period</field>
+        <field name="arch" type="xml">
+            <form string="Kỳ giờ công">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Hành động mở danh sách kỳ giờ công -->
+    <record id="action_erp_timesheet_period" model="ir.actions.act_window">
+        <field name="name">Kỳ giờ công</field>
+        <field name="res_model">erp.timesheet.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu kỳ giờ công -->
+    <menuitem
+        id="menu_erp_timesheet_period"
+        name="Kỳ giờ công"
+        parent="hr_timesheet.timesheet_menu_root"
+        action="action_erp_timesheet_period"
+        sequence="30"
+    />
+
+</odoo>
