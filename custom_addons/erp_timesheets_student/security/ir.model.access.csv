@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_period_user,period.user,model_erp_timesheet_period,hr_timesheet.group_hr_timesheet_user,1,0,0,0
+access_period_reporter,period.reporter,model_erp_timesheet_period,erp_timesheets_student.group_reporter,1,1,1,0
