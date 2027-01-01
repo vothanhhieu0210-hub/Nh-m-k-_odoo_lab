@@ -11,6 +11,7 @@
     ],
     'demo': [
         'demo/demo_data.xml',
+        'views/account_analytic_line_views.xml',
     ],
     'installable': True,
     'application': False,
